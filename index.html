@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureExam - Secure Online Examination System</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Google Fonts - Inter and Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* Enhanced Gradients using your color palette */
+      .hero-gradient {
+        background: linear-gradient(
+          135deg,
+          #f0f9f4 0%,
+          #e6f3ff 50%,
+          #f3e8ff 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-gradient::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 80%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(65, 179, 162, 0.1) 0%,
+          rgba(215, 195, 241, 0.1) 70%
+        );
+        border-radius: 50%;
+        z-index: 0;
+      }
+
+      .hero-gradient::after {
+        content: "";
+        position: absolute;
+        bottom: -20%;
+        left: -10%;
+        width: 60%;
+        height: 150%;
+        background: radial-gradient(
+          circle,
+          rgba(13, 124, 102, 0.08) 0%,
+          rgba(189, 232, 202, 0.08) 70%
+        );
+        border-radius: 50%;
+        z-index: 0;
+      }
+
+      .feature-card {
+        background: linear-gradient(145deg, #ffffff 0%, #fafafa 100%);
+        border: 1px solid rgba(65, 179, 162, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        border-color: #41b3a2;
+        box-shadow: 0 20px 30px -10px rgba(13, 124, 102, 0.15);
+        background: linear-gradient(145deg, #ffffff 0%, #f8fff9 100%);
+      }
+
+      .gradient-badge {
+        background: linear-gradient(135deg, #d7c3f1 0%, #bde8ca 100%);
+        color: #0d7c66;
+      }
+
+      .gradient-button-primary {
+        background: linear-gradient(135deg, #0d7c66 0%, #41b3a2 100%);
+        transition: all 0.3s ease;
+        background-size: 200% auto;
+      }
+
+      .gradient-button-primary:hover {
+        background-position: right center;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -5px rgba(13, 124, 102, 0.3);
+      }
+
+      .gradient-button-secondary {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border: 2px solid #41b3a2;
+        color: #0d7c66;
+        transition: all 0.3s ease;
+      }
+
+      .gradient-button-secondary:hover {
+        background: linear-gradient(135deg, #41b3a2 0%, #0d7c66 100%);
+        color: white;
+        border-color: transparent;
+        transform: translateY(-2px);
+      }
+
+      .stats-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(65, 179, 162, 0.2);
+      }
+
+      .floating {
+        animation: floating 3s ease-in-out infinite;
+      }
+
+      @keyframes floating {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      .pulse-glow {
+        animation: pulseGlow 2s ease-in-out infinite;
+      }
+
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(65, 179, 162, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 20px 10px rgba(65, 179, 162, 0.2);
+        }
+      }
+
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .section-gradient {
+        background: linear-gradient(
+          135deg,
+          #ffffff 0%,
+          #f8f9fa 50%,
+          #ffffff 100%
+        );
+      }
+
+      .cta-gradient {
+        background: linear-gradient(
+          135deg,
+          #0d7c66 0%,
+          #41b3a2 50%,
+          #bde8ca 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-gradient::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 80%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.2) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body class="bg-white overflow-x-hidden">
+    <!-- Navigation Bar with Glass Effect -->
+    <nav class="fixed w-full z-50 glass-effect">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Logo with Gradient -->
+          <div class="flex items-center space-x-2">
+            <div
+              class="w-10 h-10 rounded-lg gradient-badge flex items-center justify-center"
+            >
+              <i class="fas fa-shield-alt text-xl" style="color: #0d7c66"></i>
+            </div>
+            <span
+              class="text-2xl font-bold"
+              style="
+                color: #0d7c66;
+                font-family: &quot;Poppins&quot;, sans-serif;
+              "
+              >SecureExam</span
+            >
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="#"
+              class="text-gray-700 hover:text-[#0D7C66] font-medium transition-colors"
+              >Home</a
+            >
+            <a
+              href="#features"
+              class="text-gray-700 hover:text-[#0D7C66] font-medium transition-colors"
+              >Features</a
+            >
+            <a
+              href="#how-it-works"
+              class="text-gray-700 hover:text-[#0D7C66] font-medium transition-colors"
+              >How It Works</a
+            >
+            <a
+              href="#pricing"
+              class="text-gray-700 hover:text-[#0D7C66] font-medium transition-colors"
+              >Pricing</a
+            >
+          </div>
+
+          <!-- Auth Buttons -->
+          <div class="hidden md:flex items-center space-x-4">
+            <a
+              href="#"
+              class="text-gray-600 hover:text-[#0D7C66] font-medium transition-colors"
+              >Login</a
+            >
+            <a
+              href="#"
+              class="px-6 py-2.5 rounded-lg text-white font-semibold gradient-button-primary"
+              >Get Started</a
+            >
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden">
+            <button class="text-gray-700">
+              <i class="fas fa-bars text-2xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section with Enhanced Gradient and Image -->
+    <div class="hero-gradient pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Left Column -->
+          <div class="space-y-8">
+            <!-- Badge -->
+            <div
+              class="inline-flex items-center px-4 py-2 rounded-full gradient-badge text-sm font-semibold"
+            >
+              <i class="fas fa-check-circle mr-2"></i>
+              Trusted by 500+ Institutions Worldwide
+            </div>
+
+            <!-- Headline with Gradient Text -->
+            <h1
+              class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight"
+            >
+              <span
+                class="bg-gradient-to-r from-[#0D7C66] to-[#41B3A2] bg-clip-text text-transparent"
+              >
+                Secure,
+              </span>
+              <br />
+              <span>Fair, &</span>
+              <br />
+              <span
+                class="bg-gradient-to-r from-[#41B3A2] to-[#0D7C66] bg-clip-text text-transparent"
+              >
+                Automated
+              </span>
+              <br />
+              Online Exams
+            </h1>
+
+            <p class="text-lg text-gray-700 leading-relaxed max-w-lg">
+              From automatic proctoring logs to instant grading—SecureExam
+              provides a seamless examination experience for universities,
+              coaching centers, and online platforms.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap gap-4">
+              <a
+                href="#"
+                class="px-8 py-4 rounded-lg text-white font-semibold text-lg gradient-button-primary"
+              >
+                <i class="fas fa-play-circle mr-2"></i>Start Free Trial
+              </a>
+              <a
+                href="#"
+                class="px-8 py-4 rounded-lg font-semibold text-lg gradient-button-secondary"
+              >
+                <i class="fas fa-eye mr-2"></i>View Demo
+              </a>
+            </div>
+
+            <!-- Stats with Glass Effect -->
+            <div class="flex gap-8 pt-8">
+              <div class="stats-card rounded-xl px-6 py-4">
+                <div
+                  class="text-3xl font-bold bg-gradient-to-r from-[#0D7C66] to-[#41B3A2] bg-clip-text text-transparent"
+                >
+                  50K+
+                </div>
+                <div class="text-gray-600">Active Students</div>
+              </div>
+              <div class="stats-card rounded-xl px-6 py-4">
+                <div
+                  class="text-3xl font-bold bg-gradient-to-r from-[#0D7C66] to-[#41B3A2] bg-clip-text text-transparent"
+                >
+                  10K+
+                </div>
+                <div class="text-gray-600">Exams Conducted</div>
+              </div>
+              <div class="stats-card rounded-xl px-6 py-4">
+                <div
+                  class="text-3xl font-bold bg-gradient-to-r from-[#0D7C66] to-[#41B3A2] bg-clip-text text-transparent"
+                >
+                  98%
+                </div>
+                <div class="text-gray-600">Satisfaction</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column - Professional Image/Illustration -->
+          <div class="relative floating">
+            <!-- Main Image Container with Gradient Border -->
+            <div class="relative rounded-2xl overflow-hidden pulse-glow">
+              <!-- Gradient Border -->
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-[#0D7C66] via-[#41B3A2] to-[#D7C3F1] rounded-2xl"
+              ></div>
+
+              <!-- Image Container -->
+              <div class="relative m-1 rounded-xl overflow-hidden bg-white">
+                <!-- SVG Illustration - Online Exam Dashboard Concept -->
+                <svg
+                  class="w-full h-auto"
+                  viewBox="0 0 600 400"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <!-- Background Gradient -->
+                  <rect width="600" height="400" fill="url(#gradient)" />
+
+                  <!-- Dashboard Mockup -->
+                  <rect
+                    x="40"
+                    y="30"
+                    width="520"
+                    height="340"
+                    rx="20"
+                    fill="white"
+                    stroke="url(#borderGradient)"
+                    stroke-width="2"
+                  />
+
+                  <!-- Header Bar -->
+                  <rect
+                    x="60"
+                    y="50"
+                    width="480"
+                    height="40"
+                    rx="10"
+                    fill="#F3F4F6"
+                  />
+                  <circle cx="80" cy="70" r="6" fill="#0D7C66" />
+                  <circle cx="100" cy="70" r="6" fill="#41B3A2" />
+                  <circle cx="120" cy="70" r="6" fill="#D7C3F1" />
+
+                  <!-- Timer -->
+                  <rect
+                    x="450"
+                    y="55"
+                    width="70"
+                    height="30"
+                    rx="8"
+                    fill="#BDE8CA"
+                  />
+                  <text
+                    x="460"
+                    y="75"
+                    fill="#0D7C66"
+                    font-size="12"
+                    font-weight="bold"
+                  >
+                    25:30
+                  </text>
+
+                  <!-- Question Panel -->
+                  <rect
+                    x="60"
+                    y="100"
+                    width="300"
+                    height="180"
+                    rx="10"
+                    fill="#F9FAFB"
+                  />
+                  <text
+                    x="80"
+                    y="130"
+                    fill="#0D7C66"
+                    font-size="14"
+                    font-weight="bold"
+                  >
+                    Question 1 of 10
+                  </text>
+                  <text x="80" y="160" fill="#374151" font-size="12">
+                    What is the capital of France?
+                  </text>
+
+                  <!-- Options -->
+                  <rect
+                    x="80"
+                    y="180"
+                    width="260"
+                    height="25"
+                    rx="5"
+                    fill="white"
+                    stroke="#E5E7EB"
+                  />
+                  <text x="95" y="198" fill="#4B5563" font-size="11">
+                    A. London
+                  </text>
+
+                  <rect
+                    x="80"
+                    y="210"
+                    width="260"
+                    height="25"
+                    rx="5"
+                    fill="#BDE8CA"
+                    stroke="#41B3A2"
+                  />
+                  <text
+                    x="95"
+                    y="228"
+                    fill="#0D7C66"
+                    font-size="11"
+                    font-weight="bold"
+                  >
+                    B. Paris ✓
+                  </text>
+
+                  <rect
+                    x="80"
+                    y="240"
+                    width="260"
+                    height="25"
+                    rx="5"
+                    fill="white"
+                    stroke="#E5E7EB"
+                  />
+                  <text x="95" y="258" fill="#4B5563" font-size="11">
+                    C. Berlin
+                  </text>
+
+                  <!-- Right Panel - Student Info -->
+                  <rect
+                    x="380"
+                    y="100"
+                    width="160"
+                    height="100"
+                    rx="10"
+                    fill="#F9FAFB"
+                  />
+                  <circle cx="420" cy="130" r="20" fill="#D7C3F1" />
+                  <text
+                    x="460"
+                    y="135"
+                    fill="#0D7C66"
+                    font-size="12"
+                    font-weight="bold"
+                  >
+                    John Doe
+                  </text>
+                  <text x="460" y="155" fill="#6B7280" font-size="10">
+                    Student ID: 2024001
+                  </text>
+
+                  <!-- Proctor Log -->
+                  <rect
+                    x="380"
+                    y="210"
+                    width="160"
+                    height="70"
+                    rx="10"
+                    fill="#D7C3F1"
+                  />
+                  <text
+                    x="400"
+                    y="235"
+                    fill="#0D7C66"
+                    font-size="10"
+                    font-weight="bold"
+                  >
+                    🛡️ Proctor Activity Log
+                  </text>
+                  <text x="400" y="255" fill="#4B5563" font-size="8">
+                    • Tab switching: 0
+                  </text>
+                  <text x="400" y="270" fill="#4B5563" font-size="8">
+                    • Window blur: 0
+                  </text>
+
+                  <!-- Navigation Dots -->
+                  <circle cx="200" cy="330" r="4" fill="#D7C3F1" />
+                  <circle cx="220" cy="330" r="4" fill="#41B3A2" />
+                  <circle cx="240" cy="330" r="4" fill="#0D7C66" />
+
+                  <!-- Gradients Definition -->
+                  <defs>
+                    <linearGradient
+                      id="gradient"
+                      x1="0"
+                      y1="0"
+                      x2="600"
+                      y2="400"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#BDE8CA" stop-opacity="0.3" />
+                      <stop
+                        offset="1"
+                        stop-color="#D7C3F1"
+                        stop-opacity="0.3"
+                      />
+                    </linearGradient>
+                    <linearGradient
+                      id="borderGradient"
+                      x1="0"
+                      y1="0"
+                      x2="520"
+                      y2="340"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#0D7C66" />
+                      <stop offset="1" stop-color="#41B3A2" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <!-- Floating Elements -->
+                <div
+                  class="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-r from-[#41B3A2] to-[#0D7C66] rounded-full opacity-20 animate-pulse"
+                ></div>
+                <div
+                  class="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-r from-[#D7C3F1] to-[#BDE8CA] rounded-full opacity-20 animate-pulse"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Floating Badges -->
+            <div
+              class="absolute -top-6 -left-6 bg-white rounded-lg shadow-xl p-3 flex items-center space-x-2 animate-bounce"
+            >
+              <div
+                class="w-8 h-8 rounded-full gradient-badge flex items-center justify-center"
+              >
+                <i class="fas fa-check text-[#0D7C66]"></i>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500">Live Proctoring</p>
+                <p class="text-sm font-bold text-[#0D7C66]">Active</p>
+              </div>
+            </div>
+
+            <div
+              class="absolute -bottom-4 -right-6 bg-white rounded-lg shadow-xl p-3 flex items-center space-x-2 animate-bounce"
+              style="animation-delay: 0.5s"
+            >
+              <div
+                class="w-8 h-8 rounded-full"
+                style="background: linear-gradient(135deg, #41b3a2, #0d7c66)"
+              ></div>
+              <div>
+                <p class="text-xs text-gray-500">Auto-Graded</p>
+                <p
+                  class="text-sm font-bold text-white bg-gradient-to-r from-[#41B3A2] to-[#0D7C66] px-2 rounded"
+                >
+                  98%
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rest of the sections remain the same but with enhanced gradients -->
+    <!-- Trusted By Section with Gradient -->
+    <div class="py-12 section-gradient">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-gray-600 mb-8">
+          Trusted by leading educational institutions worldwide
+        </p>
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+          <span
+            class="text-xl font-semibold bg-gradient-to-r from-[#0D7C66] to-[#41B3A2] bg-clip-text text-transparent"
+            >UNIVERSITY</span
+          >
+          <span
+            class="text-xl font-semibold bg-gradient-to-r from-[#41B3A2] to-[#0D7C66] bg-clip-text text-transparent"
+            >COLLEGE</span
+          >
+          <span
+            class="text-xl font-semibold bg-gradient-to-r from-[#0D7C66] to-[#41B3A2] bg-clip-text text-transparent"
+            >SCHOOL</span
+          >
+          <span
+            class="text-xl font-semibold bg-gradient-to-r from-[#41B3A2] to-[#0D7C66] bg-clip-text text-transparent"
+            >ACADEMY</span
+          >
+          <span
+            class="text-xl font-semibold bg-gradient-to-r from-[#0D7C66] to-[#41B3A2] bg-clip-text text-transparent"
+            >INSTITUTE</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Section with Gradient Cards -->
+    <div id="features" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header with Gradient -->
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <div
+            class="inline-flex items-center px-4 py-2 rounded-full gradient-badge text-sm font-semibold mb-4"
+          >
+            <i class="fas fa-star mr-2"></i>Powerful Features
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            <span
+              class="bg-gradient-to-r from-[#0D7C66] to-[#41B3A2] bg-clip-text text-transparent"
+            >
+              Everything You Need
+            </span>
+            <br />
+            for Secure Exams
+          </h2>
+          <p class="text-gray-600 text-lg">
+            Comprehensive examination management with advanced security and
+            automation
+          </p>
+        </div>
+
+        <!-- Features Grid - Same 10 features but with enhanced gradient cards -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Feature 1: Timed Examination -->
+          <div class="feature-card rounded-xl p-6 shadow-lg">
+            <div
+              class="w-14 h-14 rounded-lg mb-4 flex items-center justify-center"
+              style="background: linear-gradient(135deg, #bde8ca, #d7c3f1)"
+            >
+              <i class="fas fa-clock text-2xl" style="color: #0d7c66"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2" style="color: #0d7c66">
+              Timed Examination
+            </h3>
+            <p class="text-gray-600">
+              Real-time countdown timer with automatic start and 1-minute
+              warning notifications.
+            </p>
+          </div>
+
+          <!-- Feature 2: Auto Submission -->
+          <div class="feature-card rounded-xl p-6 shadow-lg">
+            <div
+              class="w-14 h-14 rounded-lg mb-4 flex items-center justify-center"
+              style="background: linear-gradient(135deg, #bde8ca, #d7c3f1)"
+            >
+              <i
+                class="fas fa-hourglass-end text-2xl"
+                style="color: #0d7c66"
+              ></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2" style="color: #0d7c66">
+              Auto Submission
+            </h3>
+            <p class="text-gray-600">
+              Strict time enforcement with automatic submission when timer
+              reaches zero.
+            </p>
+          </div>
+
+          <!-- Feature 3: Proctor Logs -->
+          <div class="feature-card rounded-xl p-6 shadow-lg">
+            <div
+              class="w-14 h-14 rounded-lg mb-4 flex items-center justify-center"
+              style="background: linear-gradient(135deg, #bde8ca, #d7c3f1)"
+            >
+              <i
+                class="fas fa-shield-halved text-2xl"
+                style="color: #0d7c66"
+              ></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2" style="color: #0d7c66">
+              Proctor Activity Logs
+            </h3>
+            <p class="text-gray-600">
+              Detects and logs tab switching, window blur, and page reload
+              attempts.
+            </p>
+          </div>
+
+          <!-- Feature 4: Question Shuffle -->
+          <div class="feature-card rounded-xl p-6 shadow-lg">
+            <div
+              class="w-14 h-14 rounded-lg mb-4 flex items-center justify-center"
+              style="background: linear-gradient(135deg, #bde8ca, #d7c3f1)"
+            >
+              <i class="fas fa-shuffle text-2xl" style="color: #0d7c66"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2" style="color: #0d7c66">
+              Question & Option Shuffle
+            </h3>
+            <p class="text-gray-600">
+              Unique question and option order for each student to prevent
+              cheating.
+            </p>
+          </div>
+
+          <!-- Feature 5: Auto Grading -->
+          <div class="feature-card rounded-xl p-6 shadow-lg">
+            <div
+              class="w-14 h-14 rounded-lg mb-4 flex items-center justify-center"
+              style="background: linear-gradient(135deg, #bde8ca, #d7c3f1)"
+            >
+              <i
+                class="fas fa-check-circle text-2xl"
+                style="color: #0d7c66"
+              ></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2" style="color: #0d7c66">
+              Auto Grading System
+            </h3>
+            <p class="text-gray-600">
+              Instant MCQ grading with automatic marks calculation.
+            </p>
+          </div>
+
+          <!-- Feature 6: Instant Results -->
+          <div class="feature-card rounded-xl p-6 shadow-lg">
+            <div
+              class="w-14 h-14 rounded-lg mb-4 flex items-center justify-center"
+              style="background: linear-gradient(135deg, #bde8ca, #d7c3f1)"
+            >
+              <i class="fas fa-chart-pie text-2xl" style="color: #0d7c66"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2" style="color: #0d7c66">
+              Instant Score Breakdown
+            </h3>
+            <p class="text-gray-600">
+              View total score, correct/incorrect answers, percentage, and
+              pass/fail status.
+            </p>
+          </div>
+
+          <!-- Feature 7: Analytics Dashboard -->
+          <div class="feature-card rounded-xl p-6 shadow-lg">
+            <div
+              class="w-14 h-14 rounded-lg mb-4 flex items-center justify-center"
+              style="background: linear-gradient(135deg, #bde8ca, #d7c3f1)"
+            >
+              <i class="fas fa-chart-line text-2xl" style="color: #0d7c66"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2" style="color: #0d7c66">
+              Analytics Dashboard
+            </h3>
+            <p class="text-gray-600">
+              Track averages, highest/lowest marks, pass/fail ratios, and
+              question accuracy.
+            </p>
+          </div>
+
+          <!-- Feature 8: Question Bank -->
+          <div class="feature-card rounded-xl p-6 shadow-lg">
+            <div
+              class="w-14 h-14 rounded-lg mb-4 flex items-center justify-center"
+              style="background: linear-gradient(135deg, #bde8ca, #d7c3f1)"
+            >
+              <i class="fas fa-database text-2xl" style="color: #0d7c66"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2" style="color: #0d7c66">
+              Question Bank Management
+            </h3>
+            <p class="text-gray-600">
+              Add, edit, delete questions with marks and subject categorization.
+            </p>
+          </div>
+
+          <!-- Feature 9: Exam Scheduling -->
+          <div class="feature-card rounded-xl p-6 shadow-lg">
+            <div
+              class="w-14 h-14 rounded-lg mb-4 flex items-center justify-center"
+              style="background: linear-gradient(135deg, #bde8ca, #d7c3f1)"
+            >
+              <i
+                class="fas fa-calendar-alt text-2xl"
+                style="color: #0d7c66"
+              ></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2" style="color: #0d7c66">
+              Exam Scheduling
+            </h3>
+            <p class="text-gray-600">
+              Create exams, set duration, and get upcoming exam notifications.
+            </p>
+          </div>
+
+          <!-- Feature 10: Role Dashboard -->
+          <div class="feature-card rounded-xl p-6 shadow-lg lg:col-span-1">
+            <div
+              class="w-14 h-14 rounded-lg mb-4 flex items-center justify-center"
+              style="background: linear-gradient(135deg, #bde8ca, #d7c3f1)"
+            >
+              <i class="fas fa-users-gear text-2xl" style="color: #0d7c66"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2" style="color: #0d7c66">
+              Role-Based Dashboards
+            </h3>
+            <p class="text-gray-600">
+              Separate dashboards for Admin, Instructor, and Students.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section with Enhanced Gradient -->
+    <div class="cta-gradient py-20 px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">
+          Ready to Transform Your Exams?
+        </h2>
+        <p class="text-xl text-white/90 mb-8">
+          Join hundreds of institutions using SecureExam today
+        </p>
+        <a
+          href="#"
+          class="inline-block px-8 py-4 rounded-lg bg-white text-[#0D7C66] font-semibold text-lg transition-all hover:shadow-xl hover:scale-105"
+        >
+          <i class="fas fa-rocket mr-2"></i>Get Started for Free
+        </a>
+        <p class="text-sm text-white/80 mt-4">
+          No credit card required • Free 14-day trial
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer with Gradient -->
+    <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div>
+            <div class="flex items-center space-x-2 mb-4">
+              <div
+                class="w-8 h-8 rounded-lg gradient-badge flex items-center justify-center"
+              >
+                <i class="fas fa-shield-alt text-sm" style="color: #0d7c66"></i>
+              </div>
+              <span
+                class="text-xl font-bold bg-gradient-to-r from-[#41B3A2] to-[#BDE8CA] bg-clip-text text-transparent"
+                >SecureExam</span
+              >
+            </div>
+            <p class="text-gray-400">
+              Making online examinations secure, fair, and automated.
+            </p>
+          </div>
+
+          <div>
+            <h5 class="font-bold mb-4 text-[#BDE8CA]">Product</h5>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a
+                  href="#features"
+                  class="hover:text-[#41B3A2] transition-colors"
+                  >Features</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-[#41B3A2] transition-colors"
+                  >Pricing</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-[#41B3A2] transition-colors"
+                  >Demo</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="font-bold mb-4 text-[#BDE8CA]">Company</h5>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a href="#" class="hover:text-[#41B3A2] transition-colors"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-[#41B3A2] transition-colors"
+                  >Blog</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-[#41B3A2] transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="font-bold mb-4 text-[#BDE8CA]">Legal</h5>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a href="#" class="hover:text-[#41B3A2] transition-colors"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-[#41B3A2] transition-colors"
+                  >Terms of Service</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="border-gray-800 my-8" />
+
+        <div class="text-center text-gray-400">
+          <p>
+            &copy; 2024 SecureExam. All rights reserved. Made with
+            <i class="fas fa-heart text-[#41B3A2]"></i> for education
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
